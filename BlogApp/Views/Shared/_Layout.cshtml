@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — DevBlog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar">
+        <a class="navbar-brand" asp-controller="Blog" asp-action="Index">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            Dev<span>Blog</span>
+        </a>
+        <div class="navbar-links">
+            <a asp-controller="Blog" asp-action="Index"
+               class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                Posts
+            </a>
+            <a href="#about" class="nav-anchor">About</a>
+        </div>
+    </nav>
+
+    <!-- ── Hero header (Index only) ── -->
+    @if (ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+    {
+        <header class="hero">
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Updated @DateTime.Now.ToString("MMMM yyyy")
+                </div>
+                <h1 class="hero-title">Where developers<br/><span>share what they know.</span></h1>
+                <p class="hero-sub">Deep dives, tutorials, and insights on ASP.NET Core, C#, and modern web development — written by the team.</p>
+                <div class="hero-stats">
+                    <div class="stat"><strong>5</strong><span>Articles</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><strong>4</strong><span>Authors</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><strong>.NET 8</strong><span>Platform</span></div>
+                </div>
+            </div>
+        </header>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer>
+        <div class="footer-inner">
+
+            <!-- About Us -->
+            <section class="footer-about" id="about">
+                <div class="footer-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                    Dev<span>Blog</span>
+                </div>
+                <p>A collaborative blog built by students learning ASP.NET Core MVC. We write about the things we discover, the mistakes we make, and the solutions we find along the way.</p>
+                <div class="footer-authors">
+                    <span class="author-tag">Gaile Espinosa</span>
+                    <span class="author-tag">Eirol Jed Carganilla</span>
+                    <span class="author-tag">Emmanuel Oaing</span>
+                    <span class="author-tag">Nicholas Jose Alexis</span>
+                </div>
+            </section>
+
+            <!-- Tech Stack -->
+            <section class="footer-tech">
+                <h4>Tech Stack</h4>
+                <ul class="tech-list">
+                    <li>
+                        <span class="tech-icon tech-dotnet">⬡</span>
+                        <div>
+                            <strong>ASP.NET Core 8</strong>
+                            <span>Web framework</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tech-icon tech-cs">C#</span>
+                        <div>
+                            <strong>C# 12</strong>
+                            <span>Language</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tech-icon tech-razor">✦</span>
+                        <div>
+                            <strong>Razor Views</strong>
+                            <span>Templating engine</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tech-icon tech-mvc">▣</span>
+                        <div>
+                            <strong>MVC Pattern</strong>
+                            <span>Architecture</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tech-icon tech-css">✿</span>
+                        <div>
+                            <strong>Vanilla CSS</strong>
+                            <span>Styling</span>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Quick links -->
+            <section class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a asp-controller="Blog" asp-action="Index">All Posts</a></li>
+                    <li><a asp-controller="Blog" asp-action="Details" asp-route-id="1">Post #1</a></li>
+                    <li><a asp-controller="Blog" asp-action="Details" asp-route-id="2">Post #2</a></li>
+                    <li><a asp-controller="Blog" asp-action="Details" asp-route-id="3">Post #3</a></li>
+                    <li><a asp-controller="Blog" asp-action="Details" asp-route-id="4">Post #4</a></li>
+                    <li><a asp-controller="Blog" asp-action="Details" asp-route-id="5">Post #5</a></li>
+                </ul>
+            </section>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; @DateTime.Now.Year DevBlog — Built with ASP.NET Core MVC</p>
+        </div>
+    </footer>
+
+</body>
+</html>
